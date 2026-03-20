@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>BTS | Режущий инструмент и оснастка</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: 'Inter', sans-serif;
+background-color: #f5f7fc;
+color: #1e2a3a;
+line-height: 1.5;
+}
+
+.container {
+max-width: 1280px;
+margin: 0 auto;
+padding: 0 24px;
+}
+
+/* Header */
+.header {
+background: #0a1c2f;
+color: white;
+padding: 20px 0;
+position: sticky;
+top: 0;
+z-index: 100;
+box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+.header-inner {
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 20px;
+}
+.logo h1 {
+font-size: 28px;
+font-weight: 700;
+letter-spacing: -0.5px;
+}
+.logo span {
+font-weight: 400;
+font-size: 14px;
+color: #9aaebf;
+display: block;
+}
+.nav a {
+color: #e0e7ef;
+text-decoration: none;
+margin-left: 28px;
+font-weight: 500;
+transition: 0.2s;
+}
+.nav a:hover {
+color: #f28c38;
+}
+.btn-contact {
+background: #f28c38;
+border: none;
+padding: 8px 20px;
+border-radius: 40px;
+font-weight: 600;
+color: #0a1c2f;
+cursor: pointer;
+transition: 0.2s;
+}
+.btn-contact:hover {
+background: #ff9f55;
+}
+
+/* Hero */
+.hero {
+background: linear-gradient(135deg, #0e2a3b 0%, #0a1c2f 100%);
+color: white;
+padding: 80px 0;
+}
+.hero-grid {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 40px;
+}
+.hero-text {
+flex: 1;
+}
+.hero-text h2 {
+font-size: 42px;
+font-weight: 700;
+line-height: 1.2;
+margin-bottom: 20px;
+}
+.hero-text p {
+font-size: 18px;
+color: #cbdbe0;
+margin-bottom: 32px;
+max-width: 550px;
+}
+.hero-buttons {
+display: flex;
+gap: 16px;
+flex-wrap: wrap;
+}
+.btn-primary {
+background: #f28c38;
+color: #0a1c2f;
+padding: 12px 32px;
+border-radius: 40px;
+font-weight: 600;
+text-decoration: none;
+display: inline-block;
+transition: 0.2s;
+}
+.btn-outline {
+border: 1px solid #f28c38;
+color: #f28c38;
+padding: 12px 32px;
+border-radius: 40px;
+font-weight: 600;
+text-decoration: none;
+display: inline-block;
+transition: 0.2s;
+}
+.btn-outline:hover {
+background: #f28c3822;
+}
+.hero-image {
+flex: 1;
+text-align: center;
+}
+.hero-image img {
+max-width: 100%;
+border-radius: 24px;
+box-shadow: 0 20px 30px -10px rgba(0,0,0,0.3);
+}
+
+/* Преимущества */
+.benefits {
+padding: 80px 0;
+background: white;
+}
+.section-title {
+text-align: center;
+font-size: 32px;
+font-weight: 700;
+margin-bottom: 48px;
+}
+.benefits-grid {
+display: flex;
+flex-wrap: wrap;
+gap: 32px;
+justify-content: center;
+}
+.benefit-card {
+background: #f9fafc;
+border-radius: 20px;
+padding: 32px 24px;
+text-align: center;
+flex: 1;
+min-width: 240px;
+transition: 0.2s;
+border: 1px solid #eef2f8;
+}
+.benefit-card:hover {
+transform: translateY(-5px);
+box-shadow: 0 12px 20px rgba(0,0,0,0.05);
+}
+.benefit-icon {
+font-size: 48px;
+margin-bottom: 20px;
+}
+.benefit-card h3 {
+font-size: 22px;
+margin-bottom: 12px;
+}
+.benefit-card p {
+color: #4a5c6c;
+}
+
+/* Продукция */
+.products {
+padding: 80px 0;
+background: #f5f7fc;
+}
+.products-grid {
+display: flex;
+flex-wrap: wrap;
+gap: 30px;
+justify-content: center;
+}
+.product-card {
+background: white;
+border-radius: 24px;
+overflow: hidden;
+width: 280px;
+box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+transition: 0.2s;
+}
+.product-card:hover {
+transform: translateY(-5px);
+box-shadow: 0 20px 30px -10px rgba(0,0,0,0.1);
+}
+.product-img {
+height: 200px;
+background: #eef2f8;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.product-img img {
+max-width: 80%;
+max-height: 80%;
+object-fit: contain;
+}
+.product-info {
+padding: 20px;
+}
+.product-info h4 {
+font-size: 20px;
+margin-bottom: 10px;
+}
+.product-info p {
+color: #5a6e7c;
+font-size: 14px;
+margin-bottom: 16px;
+}
+.product-tag {
+font-weight: 600;
+color: #f28c38;
+font-size: 14px;
+}
+
+/* О компании */
+.about {
+padding: 80px 0;
+background: white;
+}
+.about-inner {
+display: flex;
+flex-wrap: wrap;
+gap: 40px;
+align-items: center;
+}
+.about-text {
+flex: 1;
+}
+.about-text h3 {
+font-size: 28px;
+margin-bottom: 20px;
+}
+.about-text p {
+margin-bottom: 20px;
+color: #2c3e4e;
+}
+.about-image {
+flex: 1;
+text-align: center;
+}
+.about-image img {
+max-width: 100%;
+border-radius: 24px;
+}
+
+/* Форма */
+.form-section {
+padding: 80px 0;
+background: #0a1c2f;
+color: white;
+}
+.form-card {
+max-width: 680px;
+margin: 0 auto;
+background: #112f44;
+padding: 40px;
+border-radius: 32px;
+}
+.form-card h3 {
+font-size: 28px;
+margin-bottom: 12px;
+}
+.form-group {
+margin-bottom: 20px;
+}
+input, textarea {
+width: 100%;
+padding: 14px 18px;
+border-radius: 40px;
+border: none;
+font-family: inherit;
+background: #f0f4fa;
+font-size: 16px;
+}
+textarea {
+border-radius: 24px;
+resize: vertical;
+}
+.btn-submit {
+background: #f28c38;
+border: none;
+padding: 14px 32px;
+font-weight: 700;
+border-radius: 40px;
+font-size: 16px;
+cursor: pointer;
+width: 100%;
+transition: 0.2s;
+}
+.btn-submit:hover {
+background: #ffa45c;
+}
+.form-message {
+text-align: center;
+margin-top: 20px;
+font-size: 14px;
+}
+
+/* Контакты в футере */
+.footer {
+background: #071625;
+padding: 40px 0;
+color: #9aaebf;
+text-align: center;
+}
+.footer-contacts {
+margin-bottom: 20px;
+display: flex;
+justify-content: center;
+gap: 30px;
+flex-wrap: wrap;
+}
+.footer-contacts a {
+color: #f28c38;
+text-decoration: none;
+font-weight: 500;
+}
+.footer-contacts span {
+margin: 0 8px;
+color: #5a6e7c;
+}
+.footer p {
+margin-top: 20px;
+font-size: 14px;
+}
+
+@media (max-width: 768px) {
+.header-inner {
+flex-direction: column;
+text-align: center;
+}
+.nav a {
+margin: 0 12px;
+}
+.hero-text h2 {
+font-size: 32px;
+}
+.hero-grid {
+flex-direction: column;
+}
+.section-title {
+font-size: 28px;
+}
+.footer-contacts {
+flex-direction: column;
+gap: 10px;
+}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+<div class="container header-inner">
+<div class="logo">
+<h1>BTS</h1>
+<span>Best Tool Solutions</span>
+</div>
+<div class="nav">
+<a href="#">Главная</a>
+<a href="#products">Ассортимент</a>
+<a href="#about">О нас</a>
+<a href="#contact">Контакты</a>
+</div>
+<button class="btn-contact" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Запросить цену</button>
+</div>
+</header>
+
+<section class="hero">
+<div class="container hero-grid">
+<div class="hero-text">
+<h2>Повышаем производительность вашего производства</h2>
+<p>Современный металлорежущий инструмент, оснастка и техническая поддержка для машиностроительных предприятий.</p>
+<div class="hero-buttons">
+<a href="#products" class="btn-primary">Ассортимент</a>
+<a href="#contact" class="btn-outline">Связаться</a>
+</div>
+</div>
+<div class="hero-image">
+<img src="PIC/General.jpg" alt="Токарная обработка">
+</div>
+</div>
+</section>
+
+<section class="benefits">
+<div class="container">
+<h2 class="section-title">Почему выбирают BTS</h2>
+<div class="benefits-grid">
+<div class="benefit-card">
+<div class="benefit-icon">⚙️</div>
+<h3>Оптимизация процессов</h3>
+<p>Подбираем инструмент под конкретные задачи, сокращаем время обработки и повышаем стойкость.</p>
+</div>
+<div class="benefit-card">
+<div class="benefit-icon">📈</div>
+<h3>Рост эффективности</h3>
+<p>Внедряем современные решения, помогая увеличить выпуск качественной продукции.</p>
+</div>
+<div class="benefit-card">
+<div class="benefit-icon">🔧</div>
+<h3>Широкий ассортимент</h3>
+<p>Токарные, фрезерные, расточные, резьбонарезные инструменты и державки.</p>
+</div>
+<div class="benefit-card">
+<div class="benefit-icon">🎯</div>
+<h3>Техническая поддержка</h3>
+<p>Помогаем подобрать режимы резания, решаем технологические задачи.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="products" class="products">
+<div class="container">
+<h2 class="section-title">Наша продукция</h2>
+<div class="products-grid">
+<div class="product-card">
+<div class="product-img">
+<img src="PIC/turning inserts.png" alt="Токарные пластины">
+</div>
+<div class="product-info">
+<h4>Токарные пластины</h4>
+<p>Широкий выбор геометрий и сплавов для обработки стали, чугуна, нержавейки, титана и цветных металлов.</p>
+<span class="product-tag">Высокая стойкость</span>
+</div>
+</div>
+<div class="product-card">
+<div class="product-img">
+<img src="PIC/milling.png" alt="Фрезы">
+</div>
+<div class="product-info">
+<h4>Фрезы корпусные и монолитные</h4>
+<p>Торцевые, концевые, дисковые фрезы. Оптимизированы для высоких съемов металла.</p>
+<span class="product-tag">Скоростная обработка</span>
+</div>
+</div>
+<div class="product-card">
+<div class="product-img">
+<img src="PIC/drills.png" alt="Сверла">
+</div>
+<div class="product-info">
+<h4>Монолитные сверла, сверла со сменными пластинами</h4>
+<p>Сменные пластины, глубокое сверление, твердосплавные свёрла для любых материалов.</p>
+<span class="product-tag">Стабильность отверстия</span>
+</div>
+</div>
+<div class="product-card">
+<div class="product-img">
+<img src="PIC/holders.png" alt="Оснастка">
+</div>
+<div class="product-info">
+<h4>Державки и оснастка</h4>
+<p>Система Capto, резцедержатели, оправки, адаптеры для станков с ЧПУ.</p>
+<span class="product-tag">Точность и жесткость</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="about" class="about">
+<div class="container about-inner">
+<div class="about-text">
+<h3>О компании BTS</h3>
+<p><strong>Best Tool Solutions</strong> — наша компания, специализируется на поставках металлорежущего инструмента и технологической оснастки. Мы работаем с предприятиями машиностроения, нефтегазового сектора, железнодорожной отрасли и оборонной промышленности.</p>
+<p>Наша миссия — помогать заказчикам повышать производительность, снижать себестоимость обработки и внедрять инновационные решения. Мы обеспечиваем полный цикл: подбор инструмента, тестирование, обучение персонала и послепродажную поддержку.</p>
+<p>Развивая собственный бренд BTS, мы опираемся на многолетний опыт инженеров и партнерство с ведущими мировыми производителями, чтобы предлагать инструмент, который работает стабильно в самых сложных условиях.</p>
+</div>
+<div class="about-image">
+<img src="PIC/support.jfif" alt="Инженерная поддержка">
+</div>
+</div>
+</section>
+
+<section id="contact" class="form-section">
+<div class="container">
+<div class="form-card">
+<h3>Нужна консультация или подбор инструмента?</h3>
+<p>Оставьте заявку — наши специалисты свяжутся с вами в течение 24 часов.</p>
+<form id="callbackForm">
+<div class="form-group">
+<input type="text" id="name" name="name" placeholder="Ваше имя" required>
+</div>
+<div class="form-group">
+<input type="tel" id="phone" name="phone" placeholder="Телефон" required>
+</div>
+<div class="form-group">
+<input type="email" id="email" name="email" placeholder="Email">
+</div>
+<div class="form-group">
+<textarea id="message" name="message" rows="3" placeholder="Опишите задачу или интересующую продукцию"></textarea>
+</div>
+<button type="submit" class="btn-submit">Отправить запрос</button>
+<div id="formMessage" class="form-message"></div>
+</form>
+<p style="font-size: 12px; margin-top: 20px; text-align: center;">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+</div>
+</div>
+</section>
+
+<footer class="footer">
+<div class="container">
+<div class="footer-contacts">
+<a href="mailto:bts.tools.kz@gmail.com">📧 bts.tools.kz@gmail.com</a>
+<span>|</span>
+<a href="tel:+77028950294">📞 +7 702 895 0294</a>
+</div>
+<p>ТОО «Best Tool Solutions» — официальный поставщик металлорежущего инструмента и оснастки.</p>
+<p>Астана, Казахстан | © 2025 BTS. Все права защищены.</p>
+</div>
+</footer>
+
+<script>
+const form = document.getElementById('callbackForm');
+const formMessage = document.getElementById('formMessage');
+
+// Настройка отправки через FormSubmit.co (бесплатно, без регистрации)
+form.addEventListener('submit', function(e) {
+e.preventDefault();
+
+// Собираем данные
+const formData = new FormData(form);
+formData.append('_subject', 'Новая заявка с сайта BTS');
+formData.append('_captcha', 'false'); // отключаем капчу для удобства
+formData.append('_template', 'table'); // красивое письмо
+
+// Указываем ваш email для отправки (FormSubmit сам перешлёт)
+const submitUrl = 'https://formsubmit.co/bts.tools.kz@gmail.com';
+
+// Показываем сообщение о загрузке
+formMessage.innerHTML = 'Отправка...';
+formMessage.style.color = '#fff';
+
+fetch(submitUrl, {
+method: 'POST',
+body: formData
+})
+.then(response => {
+if (response.ok) {
+formMessage.innerHTML = '✅ Заявка отправлена! Мы свяжемся с вами в ближайшее время.';
+formMessage.style.color = '#a5d6ff';
+form.reset();
+} else {
+throw new Error('Ошибка отправки');
+}
+})
+.catch(error => {
+formMessage.innerHTML = '❌ Произошла ошибка. Пожалуйста, попробуйте позвонить по телефону или написать на email.';
+formMessage.style.color = '#ffaaaa';
+console.error('Error:', error);
+});
+
+// Скрыть сообщение через 5 секунд
+setTimeout(() => {
+formMessage.innerHTML = '';
+}, 8000);
+});
+</script>
+</body>
+</html>
